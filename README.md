@@ -1,8 +1,32 @@
-> **Note:** This repository contains Anthropic's implementation of skills for Claude. For information about the Agent Skills standard, see [agentskills.io](http://agentskills.io).
+# Skills Library
 
-[![skills.sh](https://skills.sh/b/anthropics/skills)](https://skills.sh/anthropics/skills)
+A curated collection of Agent Skills for **Gemini Web**, **Antigravity**, and **Claude** — combining Anthropic's open-source skills, Antigravity built-in skills, and ready-to-upload bundles.
 
-# Skills
+> **Upstream Note:** The `./skills` directory is based on Anthropic's implementation of skills for Claude. For information about the Agent Skills standard, see [agentskills.io](https://agentskills.io).
+
+## Repository Structure
+
+| Path | Description |
+|---|---|
+| [`./skills`](./skills) | **19 core skills** covering Documents (`docx`, `pptx`, `xlsx`, `pdf`), Creative & UI (`frontend-design`, `web-artifacts-builder`, `canvas-design`, `algorithmic-art`, `theme-factory`, `brand-guidelines`, `slack-gif-creator`), Engineering & AI (`claude-api`, `mcp-builder`, `webapp-testing`, `skill-creator`), Writing & Comms (`doc-coauthoring`, `internal-comms`), and Guidance (`discernment-nudge`, `academy-guide`). |
+| [`./antigravity-skills`](./antigravity-skills) | **16 Antigravity built-in skills** (`agy-customizations`, `antigravity_guide`, `automation`, `conversations`, `generative_ui`, `mcp-app-development`, `migrate-agent-settings`, `migrate-workflows`, `native_swarm`, `permissioned-github`, `plugin`, `run-workflow`, `swarm_monitor`, `swarm_narrator`, `swarm_pane`, `ui-plugin-navigation`). |
+| [`./SKILL.md`](./SKILL.md) | **Single-file consolidated skill** combining all 19 skills from `./skills` (with embedded `pdf/FORMS.md`, `theme-factory/themes/*.md`, and `internal-comms/examples/*.md`) for one-file upload to **Gemini Web**. |
+| [`./upload-skills`](./upload-skills) | **Folder-based skill bundle** containing the [`SKILL.md`](./upload-skills/SKILL.md) router (`all-skills-bundle`) and 19 individual `<skill>.md` reference files for **Upload skill → select a folder** on Gemini Web. |
+| [`./spec`](./spec) | The Agent Skills specification. |
+| [`./template`](./template) | Starter `SKILL.md` template. |
+
+## Using on Gemini Web
+
+Choose either option depending on how you want to load skills in Gemini Web:
+
+1. **Upload as a Skill Folder (Recommended):**
+   - Go to **Gemini Web → Upload skill → select a folder** and choose [`./upload-skills`](./upload-skills) (contains `SKILL.md` + 19 modular `.md` files).
+2. **Upload as a Single File / Gem Knowledge:**
+   - Upload [`./SKILL.md`](./SKILL.md) directly into a Gemini chat or **Gem Manager → Knowledge**.
+
+---
+
+# About the Upstream Skills
 Skills are folders of instructions, scripts, and resources that Claude loads dynamically to improve performance on specialized tasks. Skills teach Claude how to complete specific tasks in a repeatable way, whether that's creating documents with your company's brand guidelines, analyzing data using your organization's specific workflows, or automating personal tasks.
 
 For more information, check out:
